@@ -1,34 +1,16 @@
-
 class Solution {
     public int maxScore(int[] cardPoints, int k) {
         int n = cardPoints.length;
-        int total = 0;
-
-        for (int x : cardPoints) {
-            total += x;
+        int score = 0;
+        for (int i = 0; i < k; i++) score += cardPoints[i];
+        int best = score;
+        for (int right = 1; right <= k; right++) {
+            score += cardPoints[n - right] - cardPoints[k - right];
+            best = Math.max(best, score);
         }
-
-        if (k == n) return total;
-
-        int windowSize = n - k;
-        int windowSum = 0;
-
-        for (int i = 0; i < windowSize; i++) {
-            windowSum += cardPoints[i];
-        }
-
-        int minSum = windowSum;
-
-        for (int i = windowSize; i < n; i++) {
-            windowSum += cardPoints[i];
-            windowSum -= cardPoints[i - windowSize];
-            minSum = Math.min(minSum, windowSum);
-        }
-
-        return total - minSum;
+        return best;
     }
 }
-
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
